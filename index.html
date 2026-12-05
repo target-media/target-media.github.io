@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="تارجت ميديا — وكالة إعلانات ممولة. بنوصّل إعلانك للعميل الصح على فيسبوك وإنستجرام وتيك توك." />
+<meta name="theme-color" content="#070B26" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="تارجت ميديا | Target Media" />
+<meta property="og:title" content="تارجت ميديا | Target Media" />
+<meta property="og:description" content="وكالة إعلانات ممولة — بنوصّل إعلانك للعميل الصح على فيسبوك وإنستجرام وتيك توك. ابدأ بتجربة صغيرة وشوف النتيجة بنفسك." />
+<meta property="og:url" content="https://target-media.github.io/" />
+<meta property="og:locale" content="ar_EG" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="تارجت ميديا | Target Media" />
+<meta name="twitter:description" content="وكالة إعلانات ممولة — بنوصّل إعلانك للعميل الصح على فيسبوك وإنستجرام وتيك توك." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"تارجت ميديا","alternateName":"Target Media","url":"https://target-media.github.io/","description":"وكالة إعلانات ممولة على فيسبوك وإنستجرام وتيك توك.","sameAs":["https://www.facebook.com/profile.php?id=61596833532646","https://www.tiktok.com/@target_mediaco"],"contactPoint":{"@type":"ContactPoint","telephone":"+20-111-663-2275","contactType":"sales","availableLanguage":["ar"]}}
+</script>
 <link rel="icon" href="data:," />
 <title>تارجت ميديا | Target Media</title>
 
@@ -30,10 +43,18 @@
     --ice:      #DCFEFE;
     --white:    #FFFFFF;
 
-    --ink-2: rgba(255,255,255,.74);
-    --ink-3: rgba(255,255,255,.52);
+    --ink-2: rgba(255,255,255,.78);
+    --ink-3: rgba(255,255,255,.60);
     --line:  rgba(98,182,242,.24);
     --line-soft: rgba(98,182,242,.13);
+
+    /* semantic aliases (UI UX Pro Max token layer) */
+    --color-primary: var(--sky);
+    --color-accent:  var(--glow);
+    --color-on-primary: var(--bg);
+    --color-bg: var(--bg);
+    --color-surface: var(--card);
+    --color-ring: rgba(157,231,253,.95);
 
     --font-ar: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
     --font-latin: "Archivo", "IBM Plex Sans Arabic", sans-serif;
@@ -47,12 +68,41 @@
     --space-section: clamp(4.5rem, 9vw, 7rem);
     --wrap: 80rem;
     --radius: 20px;
-    --ease: cubic-bezier(.22,.8,.28,1);
+    /* real ease-out (Foto rule / skill §7): fast attack, long soft landing */
+    --ease: cubic-bezier(.16,1,.3,1);
+    --ease-io: cubic-bezier(.65,0,.35,1);
+    --dur-fast: .2s;
+    --dur: .3s;
+    --header-h: 4.25rem;
   }
 
   /* ============ BASE ============ */
   *{ box-sizing: border-box; }
-  html{ scroll-behavior: smooth; }
+  html{ scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + .75rem); }
+
+  /* ============ FOCUS (skill priority 1: visible focus everywhere) ============ */
+  :focus-visible{
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  .qa summary:focus-visible{ outline-offset: -2px; }
+
+  /* ============ SKIP LINK ============ */
+  .skip-link{
+    position: fixed; top: .75rem; inset-inline-start: .75rem; z-index: 100;
+    background: linear-gradient(135deg, var(--glow), var(--sky)); color: var(--bg);
+    font-weight: 700; font-size: var(--fs-small); text-decoration: none;
+    padding: .65rem 1.3rem; border-radius: 999px;
+    transform: translateY(-250%); transition: transform var(--dur) var(--ease);
+  }
+  .skip-link:focus-visible{ transform: none; }
+
+  /* ============ SCROLLBAR ============ */
+  ::-webkit-scrollbar{ width: 10px; }
+  ::-webkit-scrollbar-track{ background: var(--bg-2); }
+  ::-webkit-scrollbar-thumb{ background: var(--card-2); border-radius: 99px; border: 2px solid var(--bg-2); }
+  ::-webkit-scrollbar-thumb:hover{ background: var(--sky); }
   body{
     margin: 0;
     background:
@@ -70,6 +120,8 @@
   img, svg{ display: block; }
   a{ color: inherit; }
   h1, h2, h3, p{ margin: 0; }
+  h1, h2, h3{ text-wrap: balance; }
+  p{ text-wrap: pretty; }
   button, a.btn{ min-height: 2.75rem; }
 
   .wrap{
@@ -111,10 +163,18 @@
   }
   nav.main{ display: none; gap: 2.2rem; }
   nav.main a{
+    position: relative;
     text-decoration: none; color: var(--ink-2); font-size: var(--fs-small);
-    font-weight: 500; padding-block: .5rem; transition: color .25s var(--ease);
+    font-weight: 500; padding-block: .5rem; transition: color var(--dur-fast) var(--ease);
+  }
+  nav.main a::after{
+    content: ""; position: absolute; bottom: .15rem; inset-inline: 0; height: 2px;
+    border-radius: 99px; background: linear-gradient(90deg, var(--sky), var(--glow));
+    transform: scaleX(0); transform-origin: center;
+    transition: transform var(--dur) var(--ease);
   }
   nav.main a:hover{ color: var(--ice); }
+  nav.main a:hover::after{ transform: scaleX(1); }
   @media (min-width: 860px){ nav.main{ display: flex; } }
 
   /* ============ BUTTONS ============ */
@@ -354,6 +414,8 @@
     transform: rotate(-1.1deg) scale(1.02);
     padding-block: .85rem;
     position: relative; z-index: 2;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
   }
   .marquee-track{
     display: flex; width: max-content;
@@ -484,12 +546,17 @@
     border: 1px solid var(--line); border-radius: 16px;
     overflow: hidden;
   }
+  .qa{ transition: border-color var(--dur) var(--ease); }
+  .qa:hover{ border-color: rgba(98,182,242,.45); }
+  .qa[open ]{ border-color: rgba(157,231,253,.45); }
   .qa summary{
     list-style: none; cursor: pointer;
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     padding: 1.15rem 1.5rem; font-weight: 700; font-size: 1.05rem;
     min-height: 3.4rem;
+    transition: background var(--dur) var(--ease);
   }
+  .qa summary:hover{ background: rgba(98,182,242,.06); }
   .qa summary::-webkit-details-marker{ display: none; }
   .qa summary::after{
     content: "+"; flex: none;
@@ -516,8 +583,10 @@
   .flink{
     display: flex; align-items: center; gap: .8rem; text-decoration: none;
     color: var(--ink-2); font-size: var(--fs-small); font-weight: 500;
-    padding-block: .35rem; transition: color .25s var(--ease);
+    padding-block: .35rem; min-height: 2.75rem; border-radius: 10px;
+    transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
   }
+  a.flink:hover{ background: rgba(98,182,242,.06); }
   .flink:hover{ color: var(--ice); }
   .flink .fi{ color: var(--sky); flex: none; display: grid; place-items: center; }
   .flink .fv{ direction: ltr; unicode-bidi: isolate; font-family: var(--font-latin); font-size: .85rem; color: var(--ink-3); margin-inline-start: auto; }
@@ -547,16 +616,25 @@
     display: inline-flex; align-items: center; gap: .5rem;
     color: var(--sky); text-decoration: none; font-weight: 600; font-size: var(--fs-small);
     margin-bottom: 1.6rem; min-height: 2.75rem;
+    padding-inline: .9rem; margin-inline-start: -.9rem; border-radius: 999px;
+    transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
   }
-  .admin-back:hover{ color: var(--ice); }
+  .admin-back:hover{ color: var(--ice); background: rgba(98,182,242,.08); }
   .admin h2{ margin-bottom: .5rem; }
   .admin .sub{ color: var(--ink-2); max-width: 40rem; margin-bottom: 2.4rem; }
   .admin-grid{ display: grid; gap: 1.3rem; grid-template-columns: 1fr; }
   @media (min-width: 960px){ .admin-grid{ grid-template-columns: 1fr 1fr; } }
   .acard{
+    position: relative; overflow: hidden;
     background: linear-gradient(165deg, var(--card-2), var(--card) 78%);
     border: 1px solid var(--line); border-radius: var(--radius);
     padding: 1.8rem 1.7rem;
+    box-shadow: 0 18px 40px rgba(0,0,0,.28);
+  }
+  .acard::before{
+    content: ""; position: absolute; top: 0; inset-inline: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--sky), transparent);
+    opacity: .55;
   }
   .acard.wide{ grid-column: 1 / -1; }
   .acard h3{ font-size: 1.2rem; font-weight: 700; margin-bottom: 1.2rem; color: var(--ice); }
@@ -565,7 +643,7 @@
     padding-block: .8rem; border-bottom: 1px dashed var(--line-soft);
   }
   .link-row:last-child{ border-bottom: none; }
-  .link-row .lk{ font-weight: 600; flex: none; min-width: 5.2rem; }
+  .link-row .lk{ font-weight: 600; flex: none; min-width: 5.2rem; color: var(--ice); }
   .link-row .lv{
     direction: ltr; unicode-bidi: isolate; text-align: start;
     font-family: var(--font-latin); font-size: .8rem; color: var(--ink-2);
@@ -575,10 +653,11 @@
   .copy-btn{
     flex: none; cursor: pointer; font-family: var(--font-ar);
     border: 1px solid var(--line); background: rgba(7,11,38,.5); color: var(--ice);
-    border-radius: 999px; padding: .42rem 1rem; font-size: .85rem; font-weight: 600;
-    min-height: 2.5rem;
-    transition: border-color .25s var(--ease), background .25s var(--ease);
+    border-radius: 999px; padding: .42rem 1.1rem; font-size: .85rem; font-weight: 600;
+    min-height: 2.75rem;
+    transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
   }
+  .copy-btn:active{ transform: scale(.96); }
   .copy-btn:hover{ border-color: var(--sky); }
   .copy-btn.done{ background: var(--sky); color: var(--bg); border-color: var(--sky); }
 
@@ -598,19 +677,31 @@
     width: 100%; font-family: var(--font-latin); font-size: 1.1rem; font-weight: 700;
     background: rgba(7,11,38,.6); color: var(--white);
     border: 1px solid var(--line); border-radius: 12px;
-    padding: .75rem 1rem; direction: ltr; text-align: left;
+    padding: .75rem 1rem; direction: ltr; text-align: left; min-height: 3rem;
+    transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
   }
-  .field input:focus{ outline: 2px solid var(--sky); outline-offset: 1px; border-color: var(--sky); }
+  .field input:hover{ border-color: rgba(98,182,242,.55); }
+  .field input:focus{
+    outline: none; border-color: var(--sky);
+    box-shadow: 0 0 0 4px rgba(98,182,242,.16), 0 0 24px rgba(98,182,242,.12);
+  }
   .form-actions{ display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.4rem; }
   .notice{
     margin-top: 1.5rem;
     border: 1px solid rgba(157,231,253,.45);
+    border-inline-start: 4px solid var(--sky);
     background: rgba(98,182,242,.1);
     border-radius: 14px; padding: 1.1rem 1.3rem;
     color: var(--ice); font-size: var(--fs-small); line-height: 1.9;
   }
   .form-status{ margin-top: 1rem; color: var(--glow); font-weight: 600; font-size: var(--fs-small); min-height: 1.6em; }
-  .gate-card{ max-width: 26rem; }
+  .gate-card{
+    max-width: 26rem;
+    border-color: rgba(157,231,253,.4);
+    box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 0 44px rgba(98,182,242,.12);
+  }
+  .gate-card::before{ opacity: .9; }
+  .gate-card .field label{ color: var(--ice); }
 
   [hidden]{ display: none !important; }
 
@@ -626,6 +717,8 @@
 </head>
 
 <body>
+
+<a class="skip-link" href="#top">تخطَّ إلى المحتوى</a>
 
 <!-- ================= HEADER ================= -->
 <header>
