@@ -64,6 +64,13 @@ nav.scrolled{border-bottom-color:var(--hairline)}
 .btn-ghost{border:1.5px solid var(--ink);color:var(--ink);padding:13px 28px;font-size:1rem;background:var(--paper)}
 .btn-ghost:hover{transform:translateY(-2px)}
 .btn.sm{padding:10px 22px;font-size:.95rem}
+.btn-ig{border:1.5px solid var(--ink);color:var(--ink);padding:13px 28px;font-size:1rem;background:var(--paper)}
+.btn-ig:hover{transform:translateY(-2px)}
+.btn-ig svg{flex:none}
+.only-m{display:none!important}
+
+/* ---------- mobile vertical journey (rendered ≤768px only) ---------- */
+.mjourney{display:none}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;background-image:radial-gradient(rgba(6,9,15,.05) 1.2px,transparent 1.3px);background-size:34px 34px}
@@ -214,6 +221,22 @@ footer .lockup .word{color:#fff}
 @media (min-width:769px){
   .card.wide{grid-column:1 / -1}
 }
+/* ---------- mobile vertical journey + mobile Instagram buttons ---------- */
+@media (max-width:768px){
+  section .wrap{padding-inline-start:30px}
+  .mjourney{display:block;position:absolute;top:0;right:0;width:100%;z-index:60;pointer-events:none}
+  .mjourney svg{display:block;overflow:visible}
+  .mjourney .jtrack{stroke:var(--hairline);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .mjourney .jprog{stroke:var(--ink);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .mjourney .jdot{fill:var(--ink)}
+  .station .sdot{transition:background .4s var(--ease-route),transform .4s var(--ease-route)}
+  .station .sdot.lit{background:var(--accent-ink);transform:scale(1.3)}
+  .ctas .btn-ig{display:inline-flex!important}
+  .arrival .final-ig{display:inline-flex!important;margin-top:14px;padding:16px 34px;font-size:1.1rem}
+}
+@media (max-width:640px){
+  .arrival .final-ig{width:100%}
+}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
@@ -235,6 +258,17 @@ footer .lockup .word{color:#fff}
     <circle class="rdot" data-at=".55" cx="18" cy="356" r="6"/>
     <circle class="rdot" data-at=".82" cx="18" cy="470" r="6"/>
     <circle class="rdot" data-at="1" cx="18" cy="548" r="8"/>
+  </svg>
+</div>
+
+<!-- Mobile vertical journey: the route draws down the page (≤768px only, built by JS) -->
+<div class="mjourney" aria-hidden="true">
+  <svg id="jSvg">
+    <path class="jtrack" id="jTrack" d=""/>
+    <path class="jprog" id="jProg" d=""/>
+    <circle class="jdot" id="jStart" r="8"/>
+    <circle class="jdot" id="jEnd" r="11"/>
+    <circle id="jEndRing" r="19" fill="none" stroke="#62B6F2" stroke-width="2.5"/>
   </svg>
 </div>
 
@@ -277,6 +311,7 @@ footer .lockup .word{color:#fff}
       <div class="ctas rv">
         <a class="btn btn-wa" href="https://wa.me/201116632275" target="_blank" rel="noopener"><span class="dot"></span>كلمنا واتساب</a>
         <a class="btn btn-ghost" href="#process">شوف بنشتغل إزاي</a>
+        <a class="btn btn-ig only-m" href="https://www.instagram.com/target_mediaco/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></svg>إنستجرام</a>
       </div>
     </div>
   </div>
@@ -332,8 +367,8 @@ footer .lockup .word{color:#fff}
           <span class="stn">STATION 03</span>
         </div>
         <h3>مواقع للبراندات</h3>
-        <p class="short">الزبون يلاقي منتجك وسعره وطريقة الطلب في مكان واحد — سهل يلاقيك، وأسهل يشتري.</p>
-        <div class="more" id="svc3"><div><p>موقع سريع وخفيف شكله يليق ببراندك، كل منتج بصورته وسعره، والطلب بيوصلك واتساب على طول. وفي النسخة النهائية لوحة تحكم تعدّل منها الأسعار والمنتجات بنفسك.</p></div></div>
+        <p class="short">الزبون يلاقي منتجك وسعره وطريقة الطلب في مكان واحد — على شوبيفاي أو أي منصة متاجر إنت عليها، سهل يلاقيك وأسهل يشتري.</p>
+        <div class="more" id="svc3"><div><p>بنبني لك موقع أو متجر سريع وخفيف شكله يليق ببراندك، مربوط بالمنصة اللي بتشتغل عليها: شوبيفاي أو أي متجر تاني بتستخدمه — كل منتج بصورته وسعره وزر الطلب من نفس المكان. واتساب واحد من طرق الطلب والتواصل المتاحة، مش الطريقة الوحيدة. وفي النسخة النهائية لوحة تحكم تعدّل منها الأسعار والمنتجات بنفسك.</p></div></div>
         <button class="toggle" type="button" aria-expanded="false" aria-controls="svc3"><span class="tdot"></span>دوس للتفاصيل <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
       </article>
 
@@ -411,6 +446,9 @@ footer .lockup .word{color:#fff}
     <p class="platforms-line rv">بنشتغل على <b>٣ منصات</b>: فيسبوك، إنستجرام، وتيك توك</p>
     <div class="rv">
       <a class="final-cta" href="https://wa.me/201116632275" target="_blank" rel="noopener"><span class="dot"></span>كلمنا واتساب <span class="num">01116632275</span></a>
+    </div>
+    <div class="rv">
+      <a class="btn btn-ig only-m final-ig" href="https://www.instagram.com/target_mediaco/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></svg>إنستجرام</a>
     </div>
     <div class="socials rv">
       <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61596833532646" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>
@@ -580,6 +618,86 @@ footer .lockup .word{color:#fff}
       gsap.fromTo(el, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out",
         scrollTrigger: { trigger: el, start: "top 88%", once: true },
         onStart: function(){ el.classList.add("in"); } });
+    });
+  }
+
+  /* ---- mobile vertical journey (≤768px only): the route draws down the page ---- */
+  var jSvg = document.getElementById("jSvg");
+  if (jSvg && window.matchMedia("(max-width: 768px)").matches) {
+    var jTrack = document.getElementById("jTrack"), jProg = document.getElementById("jProg");
+    var jStart = document.getElementById("jStart"), jEnd = document.getElementById("jEnd"), jEndRing = document.getElementById("jEndRing");
+    var jLen = 0, jStartY = 0, jEndY = 1, jDots = [];
+    /* layout position via offset chain — immune to reveal transforms */
+    function jBox(el) {
+      var x = 0, y = 0, n = el;
+      while (n) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+      return { cx: x + el.offsetWidth / 2, cy: y + el.offsetHeight / 2, top: y, left: x, width: el.offsetWidth };
+    }
+    function buildJourney() {
+      var svcDot = document.querySelector("#services .sdot");
+      var proDot = document.querySelector("#process .sdot");
+      var hero = document.querySelector(".hero");
+      var cta = document.querySelector(".final-cta");
+      var termSvg = document.querySelector(".arrival-route");
+      if (!svcDot || !proDot || !hero || !cta) return;
+      var W = document.documentElement.clientWidth;
+      var H = document.documentElement.scrollHeight;
+      var s = jBox(svcDot), p = jBox(proDot), c = jBox(cta);
+      /* terminus = the arrival route's own end dot (84,20 in its 560×120 viewBox),
+         mapped through the svg element's layout box (SVG children have no offset*) */
+      var term = null;
+      if (termSvg) {
+        var tr = termSvg.getBoundingClientRect(); /* svg has no offset*; it sits in no transformed ancestor */
+        term = { cx: tr.left + window.scrollX + 84 * (tr.width / 560), cy: tr.top + window.scrollY + 20 * (tr.height / 120) };
+        c = { cx: term.cx, top: term.cy + 30 };
+      }
+      jEnd.style.display = term ? "none" : "";
+      jEndRing.style.display = term ? "none" : "";
+      /* trunk runs in the freed gutter strip, clear of text/cards;
+         a short spur ticks sideways into each station dot as the line reaches it */
+      var trunkX = s.cx + 18;
+      var startY = hero.offsetTop + hero.offsetHeight - 26;
+      var endX = c.cx, endY = c.top - 30, elbowY = endY - 4;
+      var d = "M" + trunkX + "," + startY +
+              " V" + s.cy + " H" + s.cx + " H" + trunkX +
+              " V" + p.cy + " H" + p.cx + " H" + trunkX +
+              " V" + elbowY + " H" + endX + " V" + endY;
+      jSvg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      jSvg.setAttribute("width", W); jSvg.setAttribute("height", H);
+      jSvg.parentNode.style.height = H + "px";
+      jTrack.setAttribute("d", d); jProg.setAttribute("d", d);
+      jStart.setAttribute("cx", trunkX); jStart.setAttribute("cy", startY);
+      jEnd.setAttribute("cx", endX); jEnd.setAttribute("cy", endY);
+      jEndRing.setAttribute("cx", endX); jEndRing.setAttribute("cy", endY);
+      jDots = [{ el: svcDot, y: s.cy }, { el: proDot, y: p.cy }];
+      jStartY = startY; jEndY = endY;
+      jLen = jProg.getTotalLength();
+      jProg.style.strokeDasharray = jLen;
+      onScrollJourney();
+    }
+    function onScrollJourney() {
+      if (!jLen) return;
+      if (reduced) {
+        jProg.style.strokeDashoffset = 0;
+        jDots.forEach(function (d) { d.el.classList.add("lit"); });
+        return;
+      }
+      var reach = window.scrollY + window.innerHeight * 0.65;
+      var f = Math.max(0, Math.min(1, (reach - jStartY) / (jEndY - jStartY)));
+      jProg.style.strokeDashoffset = jLen * (1 - f);
+      jDots.forEach(function (d) { d.el.classList.toggle("lit", reach >= d.y); });
+    }
+    var jTick = false;
+    window.addEventListener("scroll", function () {
+      if (!jTick) { jTick = true; requestAnimationFrame(function () { onScrollJourney(); jTick = false; }); }
+    }, { passive: true });
+    var jResizeT;
+    window.addEventListener("resize", function () { clearTimeout(jResizeT); jResizeT = setTimeout(buildJourney, 200); });
+    buildJourney();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildJourney);
+    window.addEventListener("load", buildJourney);
+    document.querySelectorAll(".card .toggle").forEach(function (b) {
+      b.addEventListener("click", function () { setTimeout(buildJourney, 560); });
     });
   }
 
